@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f1">
+    <meta name="description" content="เล่นเกมจำลองชีวิตตั้งแต่อายุ 0 ถึง 60 ปี เลือกวิธีออมและลงทุน ดูผลลัพธ์จากสถานการณ์จำลองโดยไม่ใช้เงินจริง">
+    <meta property="og:title" content="เกมจำลองชีวิต SMART SAVE">
+    <meta property="og:description" content="ทุกช่วงวัยมีทางเลือกทางการเงิน ลองออมและลงทุนในสถานการณ์จำลองตั้งแต่อายุ 0 ถึง 60 ปี">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://beer05146.github.io/money-quest/smart-save-icon-512.png">
+    <title>เกมจำลองชีวิต — SMART SAVE</title>
+    <link rel="icon" href="smart-save-icon-192.png" type="image/png" sizes="192x192">
+    <link rel="icon" href="smart-save-logo.svg" type="image/svg+xml" sizes="any">
+    <link rel="apple-touch-icon" href="smart-save-icon-192.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="stylesheet" href="styles.css">
+    <script src="site.js" defer></script>
+    <script src="life-game.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="SMART SAVE กลับหน้าหลัก">
+        <img class="brand-mark" src="smart-save-logo.svg" alt="">
+        <span>SMART SAVE<span class="brand-period">.</span></span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="menu-icon" aria-hidden="true">☰</span><span>เมนู</span>
+      </button>
+      <nav class="main-nav" id="primary-navigation" aria-label="เมนูหลัก">
+        <a href="index.html#learn">บทเรียน</a>
+        <a href="calculators.html">เครื่องคำนวณ</a>
+        <a href="life-game.html" aria-current="page">เกมจำลองชีวิต</a>
+        <a href="index.html#quiz">เกมทดสอบ</a>
+      </nav>
+      <a class="header-cta" href="index.html">กลับหน้าหลัก <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main class="life-game-page page-shell">
+      <section class="life-game-hero" aria-labelledby="life-game-title">
+        <div>
+          <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR 60-YEAR MONEY STORY</span>
+          <h1 id="life-game-title">ถ้าวางแผนเงินได้<br>ตั้งแต่วันแรกของชีวิต?</h1>
+          <p>ลองเลือกเส้นทางในแต่ละวัย แล้วดูว่าแผนการออมและการลงทุนแบบจำลองจะพาคุณไปถึงวัย 60 อย่างไร</p>
+          <span class="life-game-safety"><span aria-hidden="true">🎮</span> เล่นฟรี · ไม่ใช้เงินจริง · ผลตอบแทนเปลี่ยนได้ทุกครั้ง</span>
+        </div>
+        <img src="smart-save-growth.svg" alt="" aria-hidden="true">
+      </section>
+
+      <section class="life-game-board" aria-label="เกมจำลองวางแผนการเงินตลอดชีวิต">
+        <div class="life-game-dashboard" aria-live="polite">
+          <div><span>อายุปัจจุบัน</span><strong id="life-age">0 ปี</strong></div>
+          <div><span>เงินออมและลงทุน</span><strong id="life-total">0 บาท</strong></div>
+          <div><span>เงินที่ออมสะสม</span><strong id="life-deposits">0 บาท</strong></div>
+        </div>
+        <div class="life-game-progress">
+          <div class="life-game-progress-label"><span id="life-progress-text">ด่าน 1 จาก 8</span><span>ปลายทาง: อายุ 60 ปี</span></div>
+          <div class="life-game-track" role="progressbar" aria-label="ความคืบหน้าเกมจำลองชีวิต" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><span id="life-progress-fill"></span></div>
+          <div class="life-game-ages" aria-hidden="true"><span>0</span><span>6</span><span>13</span><span>18</span><span>22</span><span>30</span><span>40</span><span>50</span><span>60</span></div>
+        </div>
+
+        <div id="life-game-stage" class="life-game-stage" aria-live="polite"></div>
+        <section id="life-game-feedback" class="life-game-feedback" aria-live="polite" hidden></section>
+      </section>
+
+      <aside class="life-game-disclaimer">
+        <strong>หมายเหตุเรื่องตัวเลขจำลอง</strong>
+        <p>เงินออมรายเดือนคือยอดที่เหลือหลังหักค่าใช้จ่ายแล้ว บัญชีออมทรัพย์สมมติดอกเบี้ย 1% ต่อปี ส่วนผลตอบแทนการลงทุนจะสุ่มผันผวนตามระดับความเสี่ยงและอาจติดลบได้ ตัวเลขนี้เป็นเกมเพื่อการเรียนรู้ ไม่ใช่การคาดการณ์หรือคำแนะนำการลงทุนจริง และไม่ได้คิดเงินเฟ้อ ภาษี หรือค่าธรรมเนียม</p>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="index.html"><img class="brand-mark" src="smart-save-logo.svg" alt=""><span>SMART SAVE<span class="brand-period">.</span></span></a>
+      <p>ออมอย่างรู้คิด ใช้ชีวิตอย่างมีแผน</p>
+      <span class="copyright"><a href="calculators.html">เครื่องคำนวณ</a> · <a href="index.html#learn">บทเรียน</a></span>
+    </footer>
+  </body>
+</html>

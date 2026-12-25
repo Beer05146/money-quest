@@ -1,0 +1,25 @@
+{
+  "name": "SMART SAVE - ออมอย่างรู้คิด ใช้ชีวิตอย่างมีแผน",
+  "short_name": "SMART SAVE",
+  "description": "เรียนรู้เรื่องเงิน ออมเงิน และวางแผนการเงินผ่านบทเรียน เครื่องมือ และเกมจำลองชีวิต",
+  "lang": "th",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f1",
+  "theme_color": "#f6f7f1",
+  "icons": [
+    {
+      "src": "smart-save-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "smart-save-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

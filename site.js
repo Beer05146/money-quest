@@ -26,7 +26,7 @@ if (menuButton && primaryNavigation) {
     }
   });
 
-  window.matchMedia("(min-width: 561px)").addEventListener("change", (event) => {
+  window.matchMedia("(min-width: 721px)").addEventListener("change", (event) => {
     if (event.matches) setMenuOpen(false);
   });
 }
