@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 500" role="img" aria-labelledby="title description">
+  <title id="title">SMART SAVE วางแผนและออมเงิน</title>
+  <desc id="description">กระปุกออมสินสีชมพู เหรียญทอง และกราฟเป้าหมายการออมบนพื้นหลังสีเขียวอ่อน</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#edf5e5"/>
+      <stop offset="1" stop-color="#e5efed"/>
+    </linearGradient>
+    <linearGradient id="pig" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffc2a9"/>
+      <stop offset="1" stop-color="#ef927d"/>
+    </linearGradient>
+    <linearGradient id="coin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe99b"/>
+      <stop offset="1" stop-color="#efc65a"/>
+    </linearGradient>
+    <filter id="soft-shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="12" stdDeviation="13" flood-color="#46614b" flood-opacity=".13"/>
+    </filter>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#cad9c3"/>
+    </pattern>
+  </defs>
+  <ellipse cx="340" cy="257" rx="274" ry="218" fill="url(#background)"/>
+  <ellipse cx="340" cy="257" rx="274" ry="218" fill="url(#dots)" opacity=".72"/>
+  <circle cx="113" cy="120" r="31" fill="#f4e7c8" opacity=".7"/>
+  <circle cx="568" cy="347" r="50" fill="#f7e6dc" opacity=".8"/>
+  <path d="M111 365c59 42 125 63 205 64" fill="none" stroke="#cfddc9" stroke-width="2" stroke-dasharray="4 9"/>
+  <path d="m119 355 2 16 15-6" fill="none" stroke="#9dbb91" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g filter="url(#soft-shadow)">
+    <rect x="426" y="83" width="155" height="120" rx="21" fill="#fffefa"/>
+    <text x="448" y="112" fill="#718173" font-family="sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">SAVING GOAL</text>
+    <rect x="448" y="131" width="36" height="48" rx="8" fill="#eef4e7"/>
+    <rect x="493" y="145" width="36" height="34" rx="8" fill="#e8edf5"/>
+    <rect x="538" y="122" width="22" height="57" rx="8" fill="#f5ebcf"/>
+    <path d="m451 142 13 12 12-18 12 8 13-16 11 8" fill="none" stroke="#77a66d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="512" cy="136" r="4" fill="#77a66d"/>
+  </g>
+  <g transform="translate(163 176)" filter="url(#soft-shadow)">
+    <path d="M79 101 53 45c-5-11 2-23 14-25l38-6 35 42" fill="#e98c79"/>
+    <path d="m273 94 24-69c4-11 17-15 26-7l28 24-31 66" fill="#e98c79"/>
+    <path d="M63 184c0-77 57-136 143-136 84 0 146 49 146 125 0 66-52 111-145 111-92 0-144-37-144-100Z" fill="url(#pig)"/>
+    <path d="M350 117c35-1 56 18 56 43 0 21-21 38-54 37" fill="#f4a38d"/>
+    <ellipse cx="386" cy="149" rx="35" ry="24" fill="#ffd0b6"/>
+    <ellipse cx="376" cy="148" rx="4" ry="7" fill="#bf776c"/>
+    <ellipse cx="395" cy="148" rx="4" ry="7" fill="#bf776c"/>
+    <circle cx="337" cy="112" r="6" fill="#39433b"/>
+    <path d="M183 48v-10c0-5 4-9 9-9h45c5 0 9 4 9 9v10" fill="#cd7c6d"/>
+    <path d="M117 250v28c0 11 9 20 20 20h14v-49m129 0v49h18c11 0 20-9 20-20v-27" fill="#dc8473"/>
+    <path d="M57 161c-36-9-44 27-20 39 14 7 28-2 27-15-1-7-7-10-13-8" fill="none" stroke="#e58d79" stroke-width="9" stroke-linecap="round"/>
+    <path d="M166 50h56" stroke="#a9655c" stroke-width="8" stroke-linecap="round"/>
+    <path d="M170 45h47" stroke="#ffe5ab" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(305 105) rotate(-12)">
+    <ellipse cx="0" cy="25" rx="24" ry="8" fill="#d9ae4e"/>
+    <rect x="-24" y="0" width="48" height="25" fill="url(#coin)"/>
+    <ellipse cx="0" cy="1" rx="24" ry="8" fill="#ffecaa" stroke="#dfb851" stroke-width="2"/>
+    <text x="0" y="13" fill="#a78332" font-family="sans-serif" font-size="16" font-weight="700" text-anchor="middle">฿</text>
+  </g>
+  <g transform="translate(454 314) rotate(15)">
+    <circle r="26" fill="url(#coin)" stroke="#d7ad4e" stroke-width="3"/>
+    <circle r="19" fill="none" stroke="#ffefba" stroke-width="2"/>
+    <text y="7" fill="#a78332" font-family="sans-serif" font-size="21" font-weight="700" text-anchor="middle">฿</text>
+  </g>
+  <g transform="translate(198 366) rotate(-14)">
+    <circle r="20" fill="url(#coin)" stroke="#d7ad4e" stroke-width="3"/>
+    <circle r="14" fill="none" stroke="#ffefba" stroke-width="2"/>
+    <text y="5" fill="#a78332" font-family="sans-serif" font-size="16" font-weight="700" text-anchor="middle">฿</text>
+  </g>
+  <path d="m537 239 5 12 12 5-12 5-5 12-5-12-12-5 12-5 5-12Z" fill="#a7c77b"/>
+  <path d="m111 240 4 9 9 4-9 4-4 9-4-9-9-4 9-4 4-9Z" fill="#e0b956"/>
+  <circle cx="565" cy="119" r="5" fill="#e5b853"/>
+  <circle cx="141" cy="307" r="5" fill="#8fb9a0"/>
+</svg>

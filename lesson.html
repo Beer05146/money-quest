@@ -8,6 +8,7 @@
     <title>บทเรียนการเงิน — SMART SAVE</title>
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="styles.css">
+    <script src="site.js" defer></script>
     <script src="lesson.js" defer></script>
   </head>
   <body>
@@ -16,7 +17,10 @@
         <span class="brand-mark" aria-hidden="true">S</span>
         <span>SMART SAVE<span class="brand-period">.</span></span>
       </a>
-      <nav class="main-nav" aria-label="เมนูหลัก">
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="menu-icon" aria-hidden="true">☰</span><span>เมนู</span>
+      </button>
+      <nav class="main-nav" id="primary-navigation" aria-label="เมนูหลัก">
         <a href="index.html#learn">บทเรียนทั้งหมด</a>
         <a href="calculators.html">เครื่องคำนวณ</a>
         <a href="index.html#quiz">เกมทดสอบ</a>

@@ -104,6 +104,89 @@ lessonCards.forEach((card) => {
   });
 });
 
+const challengeTasks = [...document.querySelectorAll("[data-challenge-task]")];
+const challengeStorageKey = "smart-save-7-day-challenge-v1";
+const challengeStorageNote = document.querySelector("#challenge-storage-note");
+let canSaveChallenge = true;
+
+function handleChallengeStorageError(error) {
+  if (error instanceof DOMException && ["SecurityError", "QuotaExceededError"].includes(error.name)) {
+    canSaveChallenge = false;
+    challengeStorageNote.textContent = "เบราว์เซอร์นี้ปิดการบันทึกไว้ ความคืบหน้าจะแสดงระหว่างเปิดหน้านี้เท่านั้น";
+    return;
+  }
+  throw error;
+}
+
+if (challengeTasks.length > 0) {
+  let savedChallenge = null;
+  try {
+    savedChallenge = localStorage.getItem(challengeStorageKey);
+  } catch (error) {
+    handleChallengeStorageError(error);
+  }
+
+  if (savedChallenge) {
+    try {
+      const parsedChallenge = JSON.parse(savedChallenge);
+      if (Array.isArray(parsedChallenge)
+        && parsedChallenge.length === challengeTasks.length
+        && parsedChallenge.every((value) => typeof value === "boolean")) {
+        challengeTasks.forEach((task, index) => { task.checked = parsedChallenge[index]; });
+      } else {
+        challengeStorageNote.textContent = "ข้อมูลความคืบหน้าเดิมไม่ตรงกับภารกิจชุดนี้ เริ่มทำภารกิจใหม่ได้เลย";
+      }
+    } catch (error) {
+      if (error instanceof SyntaxError) {
+        challengeStorageNote.textContent = "อ่านข้อมูลความคืบหน้าเดิมไม่ได้ เริ่มทำภารกิจใหม่ได้เลย";
+      } else {
+        throw error;
+      }
+    }
+  }
+
+  function updateChallenge() {
+    const completed = challengeTasks.filter((task) => task.checked).length;
+    const challengeTrack = document.querySelector(".challenge-track");
+    document.querySelector("#challenge-count").textContent = `${completed}/${challengeTasks.length} ภารกิจ`;
+    document.querySelector("#challenge-fill").style.width = `${(completed / challengeTasks.length) * 100}%`;
+    challengeTrack.setAttribute("aria-valuenow", String(completed));
+    document.querySelector("#challenge-message").textContent = completed === challengeTasks.length
+      ? "ครบทั้ง 7 ภารกิจแล้ว เยี่ยมมาก! 🎉"
+      : completed > 0
+        ? `ทำได้แล้ว ${completed} ภารกิจ ค่อย ๆ ทำต่อได้เลย`
+        : "เลือกภารกิจที่ทำสำเร็จแล้ว";
+
+    challengeTasks.forEach((task) => {
+      task.closest(".challenge-task").classList.toggle("is-complete", task.checked);
+    });
+  }
+
+  function saveChallenge() {
+    updateChallenge();
+    if (!canSaveChallenge) return;
+    try {
+      localStorage.setItem(challengeStorageKey, JSON.stringify(challengeTasks.map((task) => task.checked)));
+    } catch (error) {
+      handleChallengeStorageError(error);
+    }
+  }
+
+  challengeTasks.forEach((task) => task.addEventListener("change", saveChallenge));
+  document.querySelector("#reset-challenge").addEventListener("click", () => {
+    challengeTasks.forEach((task) => { task.checked = false; });
+    updateChallenge();
+    if (!canSaveChallenge) return;
+    try {
+      localStorage.removeItem(challengeStorageKey);
+    } catch (error) {
+      handleChallengeStorageError(error);
+    }
+  });
+
+  updateChallenge();
+}
+
 const miniTips = [
   { icon: "📝", text: "จดรายจ่ายวันนี้สัก 1 วัน แค่เห็นว่าเงินไปไหน ก็เริ่มวางแผนได้แล้ว" },
   { icon: "⏳", text: "ก่อนซื้อของที่ไม่จำเป็น ลองรอ 24 ชั่วโมง แล้วค่อยตัดสินใจอีกครั้ง" },
