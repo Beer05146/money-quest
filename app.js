@@ -75,6 +75,51 @@ journeySteps.forEach((link) => {
   });
 });
 
+const lessonCards = document.querySelectorAll("[data-lesson]");
+const readLessons = new Set();
+
+function updateLessonProgress() {
+  const total = lessonCards.length;
+  const read = readLessons.size;
+  document.querySelector("#lesson-count").textContent = `${read}/${total} บทเรียน`;
+  document.querySelector("#lesson-fill").style.width = `${(read / total) * 100}%`;
+  document.querySelector(".lesson-track").setAttribute("aria-valuenow", String(read));
+  document.querySelector("#lesson-message").textContent = read === total
+    ? "อ่านครบแล้ว! ลองทำแบบทดสอบดู 🎉"
+    : read > 0
+      ? `เปิดอ่านแล้ว ${read} เรื่อง เลือกอ่านต่อได้เลย`
+      : "เลือกอ่านหัวข้อที่สนใจได้เลย";
+
+  lessonCards.forEach((card) => {
+    card.classList.toggle("is-read", readLessons.has(Number(card.dataset.lesson)));
+  });
+}
+
+lessonCards.forEach((card) => {
+  card.querySelector("details").addEventListener("toggle", (event) => {
+    if (event.currentTarget.open) {
+      readLessons.add(Number(card.dataset.lesson));
+      updateLessonProgress();
+    }
+  });
+});
+
+const miniTips = [
+  { icon: "📝", text: "จดรายจ่ายวันนี้สัก 1 วัน แค่เห็นว่าเงินไปไหน ก็เริ่มวางแผนได้แล้ว" },
+  { icon: "⏳", text: "ก่อนซื้อของที่ไม่จำเป็น ลองรอ 24 ชั่วโมง แล้วค่อยตัดสินใจอีกครั้ง" },
+  { icon: "🔐", text: "รหัส OTP เป็นความลับ อย่าแชร์ให้ใคร แม้คนส่งข้อความจะบอกว่าเป็นเจ้าหน้าที่" },
+  { icon: "🎯", text: "ตั้งเป้าหมายออมเล็ก ๆ ที่ทำได้จริง แล้วค่อยเพิ่มเมื่อพร้อม" },
+  { icon: "🛒", text: "ก่อนซื้อ ลองเทียบราคาต่อหน่วยและถามตัวเองว่าจะได้ใช้จริงไหม" }
+];
+let currentTip = 0;
+document.querySelector("#new-tip").addEventListener("click", () => {
+  const nextTip = Math.floor(Math.random() * (miniTips.length - 1));
+  currentTip = nextTip >= currentTip ? nextTip + 1 : nextTip;
+  document.querySelector("#tip-icon").textContent = miniTips[currentTip].icon;
+  document.querySelector("#tip-text").textContent = miniTips[currentTip].text;
+  document.querySelector("#tip-number").textContent = `${String(currentTip + 1).padStart(2, "0")} / ${String(miniTips.length).padStart(2, "0")}`;
+});
+
 const plannerGoal = document.querySelector("#savings-goal");
 const plannerWeekly = document.querySelector("#weekly-savings");
 const weeksResult = document.querySelector("#weeks-result");
