@@ -185,7 +185,12 @@ function renderLesson(lesson, index) {
   const title = makeElement("h1", "", lesson.title);
   const intro = makeElement("p", "lesson-intro", lesson.intro);
   const meta = makeElement("span", "lesson-reading-time", `SMART SAVE · บทเรียนที่ ${String(index + 1).padStart(2, "0")} / ${lessons.length}`);
-  hero.append(icon, category, title, intro, meta);
+  const illustration = makeElement("img", "lesson-hero-art");
+  illustration.src = "smart-save-growth.svg";
+  illustration.alt = "";
+  illustration.setAttribute("aria-hidden", "true");
+  illustration.loading = "lazy";
+  hero.append(icon, category, title, intro, meta, illustration);
 
   const body = makeElement("div", "lesson-body");
   lesson.sections.forEach(([heading, paragraph], sectionIndex) => {
