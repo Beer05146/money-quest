@@ -1,0 +1,140 @@
+const questions = [
+  {
+    category: "วางแผนการเงิน",
+    question: "ได้เงินค่าขนมมา 500 บาท วิธีไหนช่วยให้รู้ว่าเราใช้เงินไปกับอะไรบ้าง?",
+    answers: ["ใช้ไปก่อน ถ้าเหลือค่อยจำ", "จดรายรับและรายจ่ายทุกครั้ง", "ถามเพื่อนว่าเหลือเท่าไหร่"],
+    correct: 1,
+    explanation: "การจดบันทึกช่วยให้เห็นว่าเงินเข้าและออกทางไหน แล้ววางแผนครั้งต่อไปได้ดีขึ้น"
+  },
+  {
+    category: "เป้าหมายการออม",
+    question: "อยากซื้อหูฟังราคา 1,200 บาท ควรเริ่มต้นอย่างไร?",
+    answers: ["ยืมเงินเพื่อนมาซื้อก่อน", "ออมเงินตามจำนวนที่ไหวและกำหนดเวลา", "ใช้เงินค่าขนมทั้งหมดทันที"],
+    correct: 1,
+    explanation: "ตั้งเป้าหมายและแบ่งออมอย่างสม่ำเสมอ ช่วยให้ซื้อของที่อยากได้โดยไม่กระทบค่าใช้จ่ายจำเป็น"
+  },
+  {
+    category: "รู้จักความจำเป็น",
+    question: "ข้อไหนเป็นตัวอย่างของ “ความจำเป็น” มากกว่า “ความอยากได้”?",
+    answers: ["ซื้อเกมใหม่เพราะกำลังลดราคา", "ซื้ออาหารกลางวันในวันที่หิว", "ซื้อรองเท้าคู่ใหม่ตามเพื่อน"],
+    correct: 1,
+    explanation: "อาหารเป็นสิ่งจำเป็นในชีวิตประจำวัน ส่วนเกมหรือรองเท้าคู่ใหม่อาจรอได้ ลองถามตัวเองก่อนซื้อทุกครั้ง"
+  },
+  {
+    category: "รู้ทันกลโกง",
+    question: "มีคนส่งลิงก์มาบอกว่า “รับเงินฟรี” และขอรหัส OTP ควรทำอย่างไร?",
+    answers: ["ส่งรหัสให้ ถ้าเขาบอกว่าเป็นเจ้าหน้าที่", "กดลิงก์แล้วกรอกข้อมูลให้ครบ", "ไม่ส่งรหัส ไม่กดลิงก์ และบอกผู้ใหญ่ที่ไว้ใจ"],
+    correct: 2,
+    explanation: "รหัส OTP เป็นข้อมูลลับ ห้ามบอกใคร แม้อ้างว่าเป็นเจ้าหน้าที่ หากไม่แน่ใจให้ปรึกษาผู้ใหญ่ที่ไว้ใจ"
+  },
+  {
+    category: "เงินออม",
+    question: "ถ้าได้เงิน 100 บาทและตั้งใจออม 10% ควรเก็บไว้เท่าไหร่?",
+    answers: ["10 บาท", "20 บาท", "50 บาท"],
+    correct: 0,
+    explanation: "10% ของ 100 บาท คือ 10 บาท การเริ่มออมทีละนิดเป็นนิสัยที่ดีและทำต่อได้ในระยะยาว"
+  }
+];
+
+const startScreen = document.querySelector("#quiz-start");
+const playScreen = document.querySelector("#quiz-play");
+const resultScreen = document.querySelector("#quiz-result");
+const answerList = document.querySelector("#answer-list");
+const feedback = document.querySelector("#answer-feedback");
+const nextButton = document.querySelector("#next-question");
+const progressFill = document.querySelector("#progress-fill");
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+function showQuestion() {
+  const item = questions[currentQuestion];
+  answered = false;
+  document.querySelector("#question-count").textContent = `ข้อ ${currentQuestion + 1} จาก ${questions.length}`;
+  document.querySelector("#question-category").textContent = item.category;
+  document.querySelector("#question-text").textContent = item.question;
+  progressFill.style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+  feedback.classList.add("is-hidden");
+  feedback.classList.remove("is-wrong");
+  nextButton.classList.add("is-hidden");
+  answerList.replaceChildren();
+
+  item.answers.forEach((answer, index) => {
+    const option = document.createElement("button");
+    option.type = "button";
+    option.className = "answer-option";
+    option.innerHTML = `<span class="answer-letter">${String.fromCharCode(65 + index)}</span><span></span>`;
+    option.lastElementChild.textContent = answer;
+    option.addEventListener("click", () => chooseAnswer(index));
+    answerList.append(option);
+  });
+}
+
+function chooseAnswer(selectedIndex) {
+  if (answered) return;
+  answered = true;
+  const item = questions[currentQuestion];
+  const options = answerList.querySelectorAll(".answer-option");
+  options.forEach((option, index) => {
+    option.disabled = true;
+    if (index === item.correct) option.classList.add("is-correct");
+    if (index === selectedIndex && index !== item.correct) option.classList.add("is-incorrect");
+  });
+  const isCorrect = selectedIndex === item.correct;
+  if (isCorrect) score += 1;
+  feedback.textContent = `${isCorrect ? "ถูกต้อง! " : "ยังไม่ใช่นะ "}${item.explanation}`;
+  feedback.classList.toggle("is-wrong", !isCorrect);
+  feedback.classList.remove("is-hidden");
+  nextButton.innerHTML = currentQuestion === questions.length - 1
+    ? 'ดูผลคะแนน <span aria-hidden="true">→</span>'
+    : 'ข้อต่อไป <span aria-hidden="true">→</span>';
+  nextButton.classList.remove("is-hidden");
+  nextButton.focus();
+}
+
+function showResult() {
+  playScreen.classList.add("is-hidden");
+  resultScreen.classList.remove("is-hidden");
+  document.querySelector("#score-value").textContent = `${score}/${questions.length}`;
+  let title;
+  let message;
+  let emoji;
+  if (score === questions.length) {
+    title = "สุดยอดเลย!";
+    message = "คุณมีพื้นฐานการเงินที่แน่นมาก เอาความรู้ไปใช้และแบ่งปันต่อได้เลย";
+    emoji = "🏆";
+  } else if (score >= 3) {
+    title = "ทำได้ดีมาก!";
+    message = "คุณเข้าใจเรื่องเงินได้ดีแล้ว ลองทบทวนข้อที่พลาดเพื่อเก่งขึ้นอีก";
+    emoji = "🌟";
+  } else {
+    title = "เริ่มต้นได้ดี!";
+    message = "ทุกคนเรียนรู้ได้ ลองอ่านคำอธิบายแล้วเล่นอีกครั้งเพื่อเก็บความรู้เพิ่ม";
+    emoji = "🌱";
+  }
+  document.querySelector("#result-title").textContent = title;
+  document.querySelector("#result-message").textContent = message;
+  document.querySelector("#result-emoji").textContent = emoji;
+  document.querySelector("#restart-quiz").focus();
+}
+
+function startQuiz() {
+  currentQuestion = 0;
+  score = 0;
+  startScreen.classList.add("is-hidden");
+  resultScreen.classList.add("is-hidden");
+  playScreen.classList.remove("is-hidden");
+  showQuestion();
+}
+
+document.querySelector("#start-quiz").addEventListener("click", startQuiz);
+document.querySelector("#restart-quiz").addEventListener("click", startQuiz);
+nextButton.addEventListener("click", () => {
+  if (currentQuestion < questions.length - 1) {
+    currentQuestion += 1;
+    showQuestion();
+    document.querySelector("#question-text").focus({ preventScroll: true });
+  } else {
+    showResult();
+  }
+});
