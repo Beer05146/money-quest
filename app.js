@@ -43,9 +43,64 @@ const answerList = document.querySelector("#answer-list");
 const feedback = document.querySelector("#answer-feedback");
 const nextButton = document.querySelector("#next-question");
 const progressFill = document.querySelector("#progress-fill");
+const journeySteps = document.querySelectorAll("[data-journey-step]");
+const completedJourneySteps = new Set();
 let currentQuestion = 0;
 let score = 0;
 let answered = false;
+
+function updateJourney() {
+  const completed = completedJourneySteps.size;
+  document.querySelector("#journey-count").textContent = `${completed}/3 สเต็ป`;
+  document.querySelector("#journey-fill").style.width = `${(completed / 3) * 100}%`;
+  document.querySelector(".journey-track").setAttribute("aria-valuenow", String(completed));
+  const message = completed === 3
+    ? "เยี่ยมเลย! คุณทำครบทุกสเต็ปแล้ว 🎉"
+    : completed > 0
+      ? `ดีมาก! เหลืออีก ${3 - completed} สเต็ป`
+      : "พร้อมเริ่มแล้วหรือยัง?";
+  document.querySelector("#journey-message").textContent = message;
+
+  journeySteps.forEach((link) => {
+    const isComplete = completedJourneySteps.has(Number(link.dataset.journeyStep));
+    link.closest(".journey-card").classList.toggle("is-complete", isComplete);
+    link.setAttribute("aria-label", `${link.textContent.trim()}${isComplete ? " — ทำแล้ว" : ""}`);
+  });
+}
+
+journeySteps.forEach((link) => {
+  link.addEventListener("click", () => {
+    completedJourneySteps.add(Number(link.dataset.journeyStep));
+    updateJourney();
+  });
+});
+
+const plannerGoal = document.querySelector("#savings-goal");
+const plannerWeekly = document.querySelector("#weekly-savings");
+const weeksResult = document.querySelector("#weeks-result");
+const plannerEncouragement = document.querySelector("#planner-encouragement");
+
+function updateSavingsPlan() {
+  const goal = Number(plannerGoal.value);
+  const weekly = Number(plannerWeekly.value);
+  const isValid = Number.isFinite(goal) && Number.isFinite(weekly)
+    && goal >= 1 && goal <= 10000000 && weekly >= 1 && weekly <= 1000000;
+
+  if (!isValid) {
+    weeksResult.textContent = "กรอกจำนวนเงินให้ถูกต้อง";
+    plannerEncouragement.textContent = "ใส่จำนวนเงินตั้งแต่ 1 บาทขึ้นไปเพื่อคำนวณแผน";
+    return;
+  }
+
+  const weeks = Math.ceil(goal / weekly);
+  weeksResult.textContent = `${weeks.toLocaleString("th-TH")} สัปดาห์`;
+  plannerEncouragement.textContent = weeks === 1
+    ? "อีกแค่สัปดาห์เดียวก็ถึงเป้าหมายแล้ว! 🎉"
+    : "เริ่มทีละนิด ก็เข้าใกล้เป้าหมายได้ทุกสัปดาห์ ✨";
+}
+
+plannerGoal.addEventListener("input", updateSavingsPlan);
+plannerWeekly.addEventListener("input", updateSavingsPlan);
 
 function showQuestion() {
   const item = questions[currentQuestion];

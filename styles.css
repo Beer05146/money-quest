@@ -21,6 +21,8 @@ button { font: inherit; }
 .site-header { height: 88px; display: flex; align-items: center; justify-content: space-between; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 700; letter-spacing: -.5px; }
 .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; background: var(--green); font-family: Manrope, sans-serif; font-size: 19px; font-weight: 800; }
+.site-header .brand, .footer-brand { font-family: Manrope, "IBM Plex Sans Thai", sans-serif; font-size: 16px; letter-spacing: -.35px; }
+.site-header .brand-mark, .footer-brand .brand-mark { flex: 0 0 auto; }
 .brand-period, .highlight { color: #73a72e; }
 .main-nav { display: flex; gap: 39px; margin-left: 80px; font-size: 14px; color: #545a53; }
 .main-nav a:hover, .text-link:hover { color: #50822a; }
@@ -70,6 +72,27 @@ h1, h2, h3, p { margin-top: 0; }
 .sparkle { position: absolute; top: 15px; left: 14px; color: #f0bd45; font-size: 17px; }
 .art-spark { position: absolute; color: #9dc665; }.spark-one { top: 104px; left: 7%; font-size: 23px; }.spark-two { bottom: 66px; right: 9%; font-size: 23px; color: #e1b744; }
 
+.journey-section { padding-top: 4px; padding-bottom: 76px; }
+.journey-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 23px; }
+.journey-heading h2 { margin: 8px 0 4px; font-size: 26px; letter-spacing: -.5px; }
+.journey-heading p { margin: 0; color: var(--muted); font-size: 12px; }
+.journey-progress { width: 200px; display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; align-items: center; padding-bottom: 3px; color: #697262; font-size: 10px; }
+.journey-progress #journey-count { font-weight: 700; color: #48683b; }
+.journey-progress #journey-message { grid-column: 1 / -1; color: #858a80; }
+.journey-track { height: 6px; overflow: hidden; border-radius: 6px; background: #e7eadf; }
+.journey-track span { width: 0; height: 100%; display: block; border-radius: inherit; background: #8dbb4a; transition: width .35s ease; }
+.journey-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.journey-card { min-height: 204px; position: relative; padding: 19px 20px 17px; border: 1px solid #e8e9e1; border-radius: 12px; background: #fffefa; transition: border-color .2s, transform .2s, box-shadow .2s; }
+.journey-card:hover { transform: translateY(-3px); border-color: #cbd9b8; box-shadow: 0 10px 25px #39483210; }
+.journey-card.is-complete { border-color: #a7cc78; background: #f6faef; }
+.journey-index { position: absolute; top: 22px; right: 18px; color: #92978d; font: 700 9px Manrope, sans-serif; letter-spacing: .7px; }
+.journey-card.is-complete .journey-index { color: #557a40; }
+.journey-icon { width: 40px; height: 40px; display: grid; place-items: center; margin-bottom: 12px; border-radius: 12px; background: #eef4e4; font-size: 20px; }
+.journey-card:nth-child(2) .journey-icon { background: #f7f0dc; }.journey-card:nth-child(3) .journey-icon { background: #e9eff0; }
+.journey-card h3 { margin: 0 0 5px; font-size: 14px; }.journey-card p { min-height: 38px; margin-bottom: 10px; color: #777d72; font-size: 10px; line-height: 1.7; }
+.journey-link { display: inline-flex; align-items: center; gap: 7px; color: #4c7136; font-size: 10px; font-weight: 600; }.journey-link:hover { color: #284d27; }
+.journey-card.is-complete .journey-link::after { content: "✓"; width: 17px; height: 17px; display: grid; place-items: center; border-radius: 50%; background: #dcebc9; font-size: 10px; }
+
 .topics-section { padding-top: 35px; padding-bottom: 88px; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 26px; }
 .section-heading h2 { margin: 8px 0 0; font-size: 26px; letter-spacing: -.5px; }
@@ -82,6 +105,22 @@ h1, h2, h3, p { margin-top: 0; }
 .topic-card h3 { margin: 0 0 7px; font-size: 17px; line-height: 1.45; }
 .topic-card p { min-height: 36px; margin-bottom: 11px; color: #70776d; font-size: 10px; line-height: 1.7; }
 .topic-card a { font-size: 10px; font-weight: 600; }.topic-card a span { margin-left: 5px; }
+
+.planner-section { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 70px; padding: 0 12px 82px; }
+.planner-copy { position: relative; }
+.planner-copy h2 { margin: 12px 0 8px; font-size: 30px; line-height: 1.45; letter-spacing: -.5px; }
+.planner-copy > p { max-width: 360px; margin: 0; color: #747a70; font-size: 12px; line-height: 1.8; }
+.planner-decoration { position: absolute; top: 18px; right: 31px; color: #a4c974; font-size: 49px; transform: rotate(-14deg); }
+.planner-card { padding: 24px; border: 1px solid #e8e9e1; border-radius: 14px; background: #fffefa; box-shadow: 0 10px 30px #323d280a; }
+.planner-card-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.planner-emoji { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 12px; background: #f8f1d9; font-size: 23px; }
+.planner-card-heading div { display: flex; flex-direction: column; gap: 3px; }.planner-card-heading strong { font-size: 13px; }.planner-card-heading div span { color: #83887f; font-size: 10px; }
+.planner-card label { display: block; margin: 13px 0 6px; color: #464d43; font-size: 10px; font-weight: 600; }
+.planner-card label span { color: #858a80; font-weight: 400; }
+.planner-card input { width: 100%; height: 42px; padding: 0 12px; border: 1px solid #e3e6dc; border-radius: 8px; background: #fff; color: var(--ink); font: 600 13px Manrope, "IBM Plex Sans Thai", sans-serif; }
+.planner-card input:focus { border-color: #8ab95b; outline: 3px solid #8ab95b35; }
+.planner-result { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 17px; padding: 13px; border-radius: 9px; background: #f1f6e9; text-align: center; }
+.planner-result > span:first-child { color: #71796b; font-size: 10px; }.planner-result strong { color: #406438; font: 800 24px Manrope, "IBM Plex Sans Thai", sans-serif; }.planner-result > span:last-child { color: #70786b; font-size: 9px; }
 
 .quiz-section { overflow: hidden; background: #344f36; color: white; }
 .quiz-layout { min-height: 492px; display: grid; grid-template-columns: .83fr 1fr; align-items: center; gap: 110px; padding-block: 56px; }
@@ -136,19 +175,24 @@ h1, h2, h3, p { margin-top: 0; }
   .hero { min-height: unset; grid-template-columns: 1fr 0.9fr; gap: 12px; padding-block: 46px 55px; }
   .hero-copy { padding-left: 0; }.hero h1 { font-size: clamp(42px, 7vw, 56px); }.hero-art { min-height: 320px; transform: scale(.88); }
   .main-nav { margin-left: 0; gap: 20px; }
+  .journey-card { padding-inline: 15px; }.journey-grid { gap: 10px; }.journey-heading h2 { font-size: 23px; }
+  .planner-section { gap: 32px; padding-inline: 0; }.planner-copy h2 { font-size: 26px; }
   .topic-grid { grid-template-columns: repeat(2, 1fr); }.topics-section { padding-bottom: 65px; }
   .quiz-layout { grid-template-columns: .8fr 1fr; gap: 35px; }.quiz-card { padding: 22px; }
 }
 @media (max-width: 560px) {
   .page-shell, .site-header, .site-footer { width: calc(100% - 36px); }
   .site-header { height: 70px; }.brand { gap: 7px; font-size: 18px; }.brand-mark { width: 30px; height: 30px; font-size: 17px; }
-  .main-nav { display: none; }.header-cta { padding: 9px 12px; font-size: 11px; }
+  .site-header .brand { font-size: 13px; gap: 7px; }.site-header .brand-mark { width: 28px; height: 28px; font-size: 15px; border-radius: 9px; }
+  .main-nav { display: none; }.header-cta { padding: 9px 12px; font-size: 10px; }
   .hero { grid-template-columns: 1fr; gap: 12px; padding-top: 43px; padding-bottom: 40px; }
   .hero h1 { margin-top: 14px; font-size: 47px; }.hero-description { max-width: 380px; font-size: 13px; }
   .hero-actions { gap: 18px; }.button { min-height: 44px; padding-inline: 16px; font-size: 12px; }
   .hero-proof { margin-top: 26px; }.hero-art { min-height: 280px; margin-top: 3px; transform: scale(.82); }
+  .journey-section { padding-bottom: 55px; }.journey-heading { align-items: start; flex-direction: column; gap: 14px; }.journey-heading h2 { font-size: 22px; }.journey-progress { width: 100%; grid-template-columns: 1fr auto; }.journey-grid { grid-template-columns: 1fr; gap: 9px; }.journey-card { min-height: unset; padding: 15px 15px 14px 65px; }.journey-icon { position: absolute; top: 17px; left: 14px; }.journey-card h3 { padding-right: 56px; }.journey-card p { min-height: unset; margin-bottom: 7px; }.journey-index { top: 18px; right: 13px; font-size: 8px; }
   .section-heading { align-items: start; gap: 10px; }.section-heading h2 { max-width: 260px; font-size: 21px; line-height: 1.5; }.section-note { display: none; }
   .topic-grid { gap: 10px; }.topic-card { min-height: 223px; padding: 16px 14px; }.topic-card h3 { font-size: 16px; }.topic-number { right: 10px; font-size: 8px; }.topic-card p { font-size: 9px; }
+  .planner-section { grid-template-columns: 1fr; gap: 17px; padding: 0 0 58px; }.planner-copy h2 { font-size: 26px; }.planner-decoration { top: 4px; right: 14px; }.planner-card { padding: 19px 16px; }
   .quiz-layout { grid-template-columns: 1fr; gap: 28px; padding-block: 48px; }.quiz-intro { padding-left: 0; }.quiz-intro h2 { font-size: 36px; }.quiz-intro > p { max-width: 100%; font-size: 12px; }.quiz-doodle { right: 12px; bottom: -25px; font-size: 44px; }.quiz-card { min-height: 350px; padding: 21px 18px; }
   .question-text { font-size: 15px; }.answer-option { font-size: 10px; }
   .tip-section { gap: 12px; min-height: 120px; padding: 17px 14px; }.tip-icon { width: 41px; height: 41px; flex-basis: 41px; font-size: 20px; }.tip-section p { font-size: 10px; line-height: 1.8; }.tip-decoration { font-size: 18px; }

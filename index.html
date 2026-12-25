@@ -4,38 +4,39 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f8f8f3">
-    <meta name="description" content="เรียนรู้เรื่องเงินแบบเข้าใจง่าย พร้อมเกมทดสอบความรู้การเงินสำหรับวัยรุ่น">
-    <title>เงินเก่ง — เรียนรู้เรื่องเงิน เล่นให้เป็น</title>
+    <meta name="description" content="SMART SAVE - ออมอย่างรู้คิด ใช้ชีวิตอย่างมีแผน เรียนรู้เรื่องเงินและวางเป้าหมายการออมผ่านกิจกรรมสนุก ๆ">
+    <title>SMART SAVE — ออมอย่างรู้คิด ใช้ชีวิตอย่างมีแผน</title>
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="#home" aria-label="เงินเก่ง กลับไปหน้าแรก">
-        <span class="brand-mark" aria-hidden="true">฿</span>
-        <span>เงินเก่ง<span class="brand-period">.</span></span>
+      <a class="brand" href="#home" aria-label="SMART SAVE กลับไปหน้าแรก">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>SMART SAVE<span class="brand-period">.</span></span>
       </a>
       <nav class="main-nav" aria-label="เมนูหลัก">
+        <a href="#how-to">วิธีใช้งาน</a>
         <a href="#learn">คลังความรู้</a>
         <a href="#quiz">เกมทดสอบ</a>
       </nav>
-      <a class="header-cta" href="#quiz">ลองเล่นเลย <span aria-hidden="true">↗</span></a>
+      <a class="header-cta" href="#how-to">เริ่มเส้นทาง <span aria-hidden="true">↗</span></a>
     </header>
 
     <main id="home">
       <section class="hero page-shell" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <span class="eyebrow"><span class="eyebrow-dot"></span> MONEY SKILLS FOR REAL LIFE</span>
-          <h1 id="hero-title">เรื่องเงิน<br>ไม่ยากอย่างที่คิด<span class="highlight">.</span></h1>
+          <span class="eyebrow"><span class="eyebrow-dot"></span> SMART SAVE · MONEY SKILLS FOR LIFE</span>
+          <h1 id="hero-title">ออมอย่างรู้คิด<br>ใช้ชีวิตอย่างมีแผน<span class="highlight">.</span></h1>
           <p class="hero-description">เริ่มจัดการเงินให้เป็นตั้งแต่วันนี้ ด้วยความรู้ที่เข้าใจง่ายและเกมสนุก ๆ ที่เอาไปใช้ได้จริง</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#quiz">เริ่มเล่นเกม <span aria-hidden="true">→</span></a>
+            <a class="button button-primary" href="#how-to">เริ่มต้นใช้งาน <span aria-hidden="true">→</span></a>
             <a class="text-link" href="#learn">สำรวจคลังความรู้ <span aria-hidden="true">↓</span></a>
           </div>
           <div class="hero-proof">
-            <div class="avatar-stack" aria-hidden="true"><span>😊</span><span>😎</span><span>🧑🏻‍🎓</span></div>
-            <p><strong>เริ่มต้นได้เลย</strong><br>ไม่ต้องมีพื้นฐานก็เรียนรู้ได้</p>
+            <div class="avatar-stack" aria-hidden="true"><span>🎯</span><span>💡</span><span>🌱</span></div>
+            <p><strong>เรียนรู้ในแบบของคุณ</strong><br>เลือกหัวข้อ เล่นเกม วางแผนออม</p>
           </div>
         </div>
         <div class="hero-art" aria-label="ภาพประกอบกระปุกออมสินและเหรียญ">
@@ -52,6 +53,30 @@
           <div class="art-tag tag-bottom"><span class="sparkle" aria-hidden="true">✦</span><span>เงินออม</span><strong>เริ่มทีละนิด<br>ก็ไปได้ไกล</strong></div>
           <span class="art-spark spark-one" aria-hidden="true">✳</span>
           <span class="art-spark spark-two" aria-hidden="true">✦</span>
+        </div>
+      </section>
+
+      <section class="journey-section page-shell" id="how-to" aria-labelledby="journey-title">
+        <div class="journey-heading">
+          <div><span class="eyebrow">YOUR SMART SAVE JOURNEY</span><h2 id="journey-title">เริ่มง่าย ๆ ใน 3 สเต็ป</h2><p>ค่อย ๆ สำรวจ แล้วสร้างนิสัยการเงินที่ดีในแบบของคุณ</p></div>
+          <div class="journey-progress" aria-live="polite"><span id="journey-count">0/3 สเต็ป</span><div class="journey-track" role="progressbar" aria-label="ความคืบหน้าเส้นทาง SMART SAVE" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><span id="journey-fill"></span></div><span id="journey-message">พร้อมเริ่มแล้วหรือยัง?</span></div>
+        </div>
+        <div class="journey-grid">
+          <article class="journey-card">
+            <span class="journey-index">STEP 01</span><span class="journey-icon" aria-hidden="true">🧭</span>
+            <h3>เลือกเรื่องที่อยากรู้</h3><p>สำรวจคลังความรู้ แล้วเลือกหัวข้อที่ตรงกับชีวิตประจำวันของคุณ</p>
+            <a class="journey-link" href="#learn" data-journey-step="0">ไปเลือกหัวข้อ <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="journey-card">
+            <span class="journey-index">STEP 02</span><span class="journey-icon" aria-hidden="true">🎮</span>
+            <h3>ลองเล่นเกมทดสอบ</h3><p>ตอบคำถาม 5 ข้อ ดูเฉลยทันที และสะสมความมั่นใจเรื่องเงิน</p>
+            <a class="journey-link" href="#quiz" data-journey-step="1">เริ่มทำแบบทดสอบ <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="journey-card">
+            <span class="journey-index">STEP 03</span><span class="journey-icon" aria-hidden="true">🌱</span>
+            <h3>ตั้งเป้าหมายออมของตัวเอง</h3><p>ลองคำนวณว่าอยากเก็บเท่าไหร่ และต้องใช้เวลากี่สัปดาห์</p>
+            <a class="journey-link" href="#savings-planner" data-journey-step="2">วางแผนการออม <span aria-hidden="true">↗</span></a>
+          </article>
         </div>
       </section>
 
@@ -81,6 +106,23 @@
             <h3>ปลอดภัยจาก<br>กลโกงออนไลน์</h3><p>รู้ทันมิจฉาชีพและปกป้องเงินของเรา</p>
             <a href="#quiz" aria-label="ทดสอบความรู้เรื่องการป้องกันกลโกง">เรียนรู้เรื่องนี้ <span aria-hidden="true">↗</span></a>
           </article>
+        </div>
+      </section>
+
+      <section class="planner-section page-shell" id="savings-planner" aria-labelledby="planner-title">
+        <div class="planner-copy">
+          <span class="eyebrow">MAKE YOUR GOAL REAL</span>
+          <h2 id="planner-title">เป้าหมายที่อยากได้<br>เริ่มวางแผนได้เลย</h2>
+          <p>ลองปรับตัวเลขดู แล้วหาวิธีออมที่เข้ากับชีวิตประจำวันของคุณ</p>
+          <div class="planner-decoration" aria-hidden="true">✳</div>
+        </div>
+        <div class="planner-card" id="planner-form">
+          <div class="planner-card-heading"><span class="planner-emoji" aria-hidden="true">🐷</span><div><strong>เครื่องช่วยวางแผนออม</strong><span>เป้าหมายของคุณเป็นไปได้!</span></div></div>
+          <label for="savings-goal">อยากออมให้ได้เท่าไหร่? <span>(บาท)</span></label>
+          <input id="savings-goal" name="goal" type="number" min="1" max="10000000" step="1" value="3000" inputmode="numeric" required>
+          <label for="weekly-savings">ออมได้สัปดาห์ละเท่าไหร่? <span>(บาท)</span></label>
+          <input id="weekly-savings" name="weekly" type="number" min="1" max="1000000" step="1" value="150" inputmode="numeric" required>
+          <div class="planner-result" id="planner-result" aria-live="polite"><span>ถ้าออมตามแผนนี้ จะถึงเป้าหมายใน</span><strong id="weeks-result">20 สัปดาห์</strong><span id="planner-encouragement">เริ่มทีละนิด ก็เข้าใกล้เป้าหมายได้ทุกสัปดาห์ ✨</span></div>
         </div>
       </section>
 
@@ -122,7 +164,7 @@
         </div>
       </section>
 
-      <section class="tip-section page-shell">
+      <section class="tip-section page-shell" id="tip">
         <div class="tip-icon" aria-hidden="true">💡</div>
         <div><span class="eyebrow">ทริกการเงินวันนี้</span><p>ได้เงินมา ลองแบ่งออมก่อนใช้ แม้เริ่มจากแค่ <strong>10%</strong> ก็สร้างนิสัยที่ดีได้</p></div>
         <span class="tip-decoration" aria-hidden="true">↗</span>
@@ -130,9 +172,9 @@
     </main>
 
     <footer class="site-footer">
-      <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">฿</span><span>เงินเก่ง<span class="brand-period">.</span></span></a>
-      <p>เรียนรู้เรื่องเงินวันนี้ เพื่ออนาคตที่เลือกได้เอง</p>
-      <span class="copyright">© 2025 เงินเก่ง</span>
+      <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">S</span><span>SMART SAVE<span class="brand-period">.</span></span></a>
+      <p>ออมอย่างรู้คิด ใช้ชีวิตอย่างมีแผน</p>
+      <span class="copyright">© 2025 SMART SAVE</span>
     </footer>
   </body>
 </html>
