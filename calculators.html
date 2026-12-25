@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f1">
+    <meta name="description" content="ลองใช้เครื่องคำนวณการออม งบประมาณ ส่วนลด และดอกเบี้ยจาก SMART SAVE">
+    <title>เครื่องคำนวณการเงิน — SMART SAVE</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+    <script src="calculators.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="SMART SAVE กลับหน้าหลัก">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>SMART SAVE<span class="brand-period">.</span></span>
+      </a>
+      <nav class="main-nav" aria-label="เมนูหลัก">
+        <a href="index.html#learn">บทเรียน</a>
+        <a href="calculators.html" aria-current="page">เครื่องคำนวณ</a>
+        <a href="index.html#quiz">เกมทดสอบ</a>
+      </nav>
+      <a class="header-cta" href="index.html">กลับหน้าหลัก <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main class="calculator-page page-shell">
+      <section class="calculator-page-hero" aria-labelledby="calculator-page-title">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR MONEY, YOUR PLAN</span>
+        <h1 id="calculator-page-title">ลองคิดเลขเรื่องเงิน<br>ให้เห็นภาพกันเลย</h1>
+        <p>ปรับตัวเลขแล้วดูผลได้ทันที ทุกเครื่องมือเป็นตัวอย่างเพื่อการเรียนรู้ ไม่ใช่คำแนะนำทางการเงิน</p>
+        <a class="text-link" href="index.html#learn">กลับไปอ่านบทเรียน <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <div class="calculator-grid">
+        <section class="calculator-card" id="savings-calculator" aria-labelledby="savings-calculator-title">
+          <div class="calculator-card-heading"><span class="calculator-icon calculator-mint" aria-hidden="true">🎯</span><div><span class="calculator-kind">วางเป้าหมาย</span><h2 id="savings-calculator-title">ต้องออมอีกกี่สัปดาห์?</h2></div></div>
+          <label for="calc-goal">ยอดเป้าหมาย <span>(บาท)</span></label>
+          <input id="calc-goal" type="number" min="1" max="10000000" step="1" value="3000" inputmode="numeric">
+          <label for="calc-current">เงินที่มีแล้ว <span>(บาท)</span></label>
+          <input id="calc-current" type="number" min="0" max="10000000" step="1" value="500" inputmode="numeric">
+          <label for="calc-weekly">ตั้งใจออมต่อสัปดาห์ <span>(บาท)</span></label>
+          <input id="calc-weekly" type="number" min="1" max="1000000" step="1" value="150" inputmode="numeric">
+          <div class="calculator-result" id="savings-result" role="status" aria-live="polite"><span>ถึงเป้าหมายได้ใน</span><strong id="savings-weeks">17 สัปดาห์</strong><small id="savings-remaining">ต้องออมเพิ่ม 2,500 บาท</small></div>
+          <p class="calculator-note">ประมาณการโดยไม่คิดดอกเบี้ย และสมมติว่าออมได้จำนวนเท่าเดิมทุกสัปดาห์</p>
+        </section>
+
+        <section class="calculator-card" id="budget-calculator" aria-labelledby="budget-calculator-title">
+          <div class="calculator-card-heading"><span class="calculator-icon calculator-peach" aria-hidden="true">🧺</span><div><span class="calculator-kind">แบ่งเงินในงบ</span><h2 id="budget-calculator-title">ลองจัดงบของตัวเอง</h2></div></div>
+          <label for="budget-total">เงินที่มีในช่วงนี้ <span>(บาท)</span></label>
+          <input id="budget-total" type="number" min="0" max="10000000" step="1" value="1000" inputmode="numeric">
+          <div class="budget-split-grid">
+            <div><label for="budget-needs">จำเป็น <span>(%)</span></label><input id="budget-needs" type="number" min="0" max="100" step="1" value="50" inputmode="numeric"></div>
+            <div><label for="budget-savings">ออม <span>(%)</span></label><input id="budget-savings" type="number" min="0" max="100" step="1" value="20" inputmode="numeric"></div>
+            <div><label for="budget-wants">อยากได้ <span>(%)</span></label><input id="budget-wants" type="number" min="0" max="100" step="1" value="30" inputmode="numeric"></div>
+          </div>
+          <div class="budget-results" aria-live="polite">
+            <div><span>จำเป็น</span><strong id="budget-needs-result">500 บาท</strong></div>
+            <div><span>ออม</span><strong id="budget-savings-result">200 บาท</strong></div>
+            <div><span>อยากได้</span><strong id="budget-wants-result">300 บาท</strong></div>
+          </div>
+          <p class="calculator-note" id="budget-note" role="status">สัดส่วนรวม 100% ตัวอย่างนี้ปรับตามชีวิตจริงได้</p>
+        </section>
+
+        <section class="calculator-card" id="discount-calculator" aria-labelledby="discount-calculator-title">
+          <div class="calculator-card-heading"><span class="calculator-icon calculator-lavender" aria-hidden="true">🏷️</span><div><span class="calculator-kind">คิดก่อนซื้อ</span><h2 id="discount-calculator-title">ราคาหลังหักส่วนลด</h2></div></div>
+          <label for="item-price">ราคาก่อนลด <span>(บาท)</span></label>
+          <input id="item-price" type="number" min="0" max="10000000" step="0.01" value="500" inputmode="decimal">
+          <label for="discount-rate">ส่วนลด <span>(%)</span></label>
+          <input id="discount-rate" type="number" min="0" max="100" step="0.1" value="20" inputmode="decimal">
+          <div class="calculator-result" role="status" aria-live="polite"><span>ประหยัดไป</span><strong id="discount-saved">100 บาท</strong><small id="discount-final">จ่ายจริง 400 บาท</small></div>
+          <p class="calculator-note">คำนวณจากราคาก่อนลด × เปอร์เซ็นต์ส่วนลด ยังไม่รวมค่าส่งหรือเงื่อนไขอื่น</p>
+        </section>
+
+        <section class="calculator-card" id="price-change-calculator" aria-labelledby="price-change-title">
+          <div class="calculator-card-heading"><span class="calculator-icon calculator-peach" aria-hidden="true">🛒</span><div><span class="calculator-kind">สังเกตราคาที่เปลี่ยนไป</span><h2 id="price-change-title">ราคาขึ้นหรือลงกี่เปอร์เซ็นต์?</h2></div></div>
+          <label for="old-price">ราคาเดิม <span>(บาท)</span></label>
+          <input id="old-price" type="number" min="0.01" max="10000000" step="0.01" value="20" inputmode="decimal">
+          <label for="new-price">ราคาปัจจุบัน <span>(บาท)</span></label>
+          <input id="new-price" type="number" min="0" max="10000000" step="0.01" value="22" inputmode="decimal">
+          <div class="calculator-result" role="status" aria-live="polite"><span>ราคาเปลี่ยนไป</span><strong id="price-change-percent">เพิ่มขึ้น 10%</strong><small id="price-change-amount">เพิ่มขึ้น 2 บาท</small></div>
+          <p class="calculator-note">คำนวณการเปลี่ยนแปลงของสินค้าชิ้นนี้ ไม่ใช่อัตราเงินเฟ้อโดยรวม</p>
+        </section>
+
+        <section class="calculator-card" id="compound-calculator" aria-labelledby="compound-calculator-title">
+          <div class="calculator-card-heading"><span class="calculator-icon calculator-blue" aria-hidden="true">📈</span><div><span class="calculator-kind">ทดลองดอกเบี้ย</span><h2 id="compound-calculator-title">ดอกเบี้ยทบต้นจำลอง</h2></div></div>
+          <label for="interest-start">เงินเริ่มต้น <span>(บาท)</span></label>
+          <input id="interest-start" type="number" min="0" max="10000000" step="1" value="1000" inputmode="numeric">
+          <label for="interest-monthly">เติมเงินทุกเดือน <span>(บาท)</span></label>
+          <input id="interest-monthly" type="number" min="0" max="1000000" step="1" value="200" inputmode="numeric">
+          <div class="interest-split-grid">
+            <div><label for="interest-rate">อัตราต่อปี <span>(%)</span></label><input id="interest-rate" type="number" min="0" max="100" step="0.1" value="3" inputmode="decimal"></div>
+            <div><label for="interest-years">ระยะเวลา <span>(ปี)</span></label><input id="interest-years" type="number" min="1" max="80" step="1" value="5" inputmode="numeric"></div>
+          </div>
+          <div class="calculator-result" role="status" aria-live="polite"><span>ยอดรวมโดยประมาณ</span><strong id="interest-total">14,090.96 บาท</strong><small id="interest-breakdown">เงินต้น 13,000 บาท · ดอกเบี้ยจำลอง 1,090.96 บาท</small></div>
+          <p class="calculator-note">สมมติอัตราคงที่และทบต้นรายเดือน เติมเงินปลายเดือน ไม่รวมภาษี/ค่าธรรมเนียม และไม่ใช่ผลตอบแทนที่รับประกัน</p>
+        </section>
+      </div>
+      <aside class="learning-note calculator-disclaimer"><span aria-hidden="true">💬</span><p>ผลลัพธ์เป็นการคำนวณเพื่อการเรียนรู้เท่านั้น เงื่อนไขจริงอาจแตกต่างกัน ควรปรึกษาผู้ปกครองก่อนตัดสินใจเรื่องเงิน</p></aside>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">S</span><span>SMART SAVE<span class="brand-period">.</span></span></a>
+      <p>ออมอย่างรู้คิด ใช้ชีวิตอย่างมีแผน</p>
+      <span class="copyright"><a href="index.html#learn">บทเรียน</a> · <a href="index.html#quiz">เกมทดสอบ</a></span>
+    </footer>
+  </body>
+</html>

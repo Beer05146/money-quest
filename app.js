@@ -121,15 +121,19 @@ document.querySelector("#new-tip").addEventListener("click", () => {
 });
 
 const plannerGoal = document.querySelector("#savings-goal");
+const plannerCurrent = document.querySelector("#current-savings");
 const plannerWeekly = document.querySelector("#weekly-savings");
 const weeksResult = document.querySelector("#weeks-result");
 const plannerEncouragement = document.querySelector("#planner-encouragement");
 
 function updateSavingsPlan() {
-  const goal = Number(plannerGoal.value);
-  const weekly = Number(plannerWeekly.value);
-  const isValid = Number.isFinite(goal) && Number.isFinite(weekly)
-    && goal >= 1 && goal <= 10000000 && weekly >= 1 && weekly <= 1000000;
+  const rawValues = [plannerGoal.value, plannerCurrent.value, plannerWeekly.value].map((value) => value.trim());
+  const values = rawValues.map(Number);
+  const [goal, current, weekly] = values;
+  const hasValues = rawValues.every((value) => value !== "");
+  const isValid = hasValues && values.every(Number.isFinite)
+    && goal >= 1 && goal <= 10000000 && current >= 0 && current <= 10000000
+    && weekly >= 1 && weekly <= 1000000;
 
   if (!isValid) {
     weeksResult.textContent = "กรอกจำนวนเงินให้ถูกต้อง";
@@ -137,14 +141,22 @@ function updateSavingsPlan() {
     return;
   }
 
-  const weeks = Math.ceil(goal / weekly);
+  if (current >= goal) {
+    weeksResult.textContent = "ถึงเป้าหมายแล้ว! 🎉";
+    plannerEncouragement.textContent = "ยอดเงินออมปัจจุบันถึงหรือเกินเป้าหมายที่ตั้งไว้แล้ว";
+    return;
+  }
+
+  const remaining = goal - current;
+  const weeks = Math.ceil(remaining / weekly);
   weeksResult.textContent = `${weeks.toLocaleString("th-TH")} สัปดาห์`;
   plannerEncouragement.textContent = weeks === 1
     ? "อีกแค่สัปดาห์เดียวก็ถึงเป้าหมายแล้ว! 🎉"
-    : "เริ่มทีละนิด ก็เข้าใกล้เป้าหมายได้ทุกสัปดาห์ ✨";
+    : `เหลืออีก ${remaining.toLocaleString("th-TH")} บาท เริ่มทีละนิดก็เข้าใกล้เป้าหมายได้ ✨`;
 }
 
 plannerGoal.addEventListener("input", updateSavingsPlan);
+plannerCurrent.addEventListener("input", updateSavingsPlan);
 plannerWeekly.addEventListener("input", updateSavingsPlan);
 
 function showQuestion() {

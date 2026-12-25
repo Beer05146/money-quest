@@ -132,6 +132,8 @@ h1, h2, h3, p { margin-top: 0; }
 .topic-card summary:focus-visible { border-radius: 4px; outline: 3px solid #719d61; outline-offset: 3px; }
 .learning-note { display: flex; align-items: start; gap: 9px; margin: 19px 0 0; padding: 13px 16px; border: 1px solid #e4e9dc; border-radius: 11px; background: #f0f4e9; color: #637064; font-size: 10px; line-height: 1.8; }
 .learning-note span { font-size: 14px; }
+.full-lesson-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 11px; color: #4d7257; font-size: 10px; font-weight: 700; }.full-lesson-link:hover { color: #2c533a; }
+.planner-more { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; color: #4d7257; font-size: 11px; font-weight: 700; }.planner-more:hover { color: #2c533a; }
 
 .planner-section { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 70px; padding: 0 12px 82px; }
 .planner-copy { position: relative; }
@@ -196,6 +198,63 @@ h1, h2, h3, p { margin-top: 0; }
 .site-footer { min-height: 86px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); }
 .footer-brand { font-size: 17px; }.footer-brand .brand-mark { width: 28px; height: 28px; border-radius: 9px; font-size: 15px; }
 .site-footer p, .copyright { margin: 0; color: #858a80; font-size: 10px; }
+.copyright a:hover { color: #4e7136; }
+
+.lesson-page, .calculator-page { padding-top: 28px; padding-bottom: 70px; }
+.breadcrumbs { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin: 0 0 19px; color: #7a867c; font-size: 10px; }
+.breadcrumbs a:hover { color: #4f7558; }.breadcrumbs span:last-child { color: #526653; font-weight: 600; }
+.lesson-article { max-width: 850px; margin: 0 auto; padding: 36px 44px 39px; border: 1px solid #e7e9e0; border-radius: 20px; background: #fffefa; box-shadow: 0 14px 45px #3645370c; }
+.lesson-hero { position: relative; padding: 5px 0 24px 105px; border-bottom: 1px solid #edf0e9; }
+.lesson-icon { position: absolute; top: 8px; left: 0; width: 78px; height: 78px; display: grid; place-items: center; border-radius: 23px; background: linear-gradient(145deg, #edf4e5, #f7f0db); font-size: 37px; }
+.lesson-category { display: inline-block; margin-bottom: 7px; color: #64805c; font-size: 10px; font-weight: 700; }
+.lesson-hero h1 { margin: 0 0 8px; color: #2e483b; font-size: clamp(26px, 4vw, 39px); line-height: 1.45; letter-spacing: -.5px; }
+.lesson-intro { max-width: 620px; margin: 0 0 10px; color: #66776c; font-size: 13px; line-height: 1.9; }
+.lesson-reading-time { color: #899188; font: 600 9px Manrope, sans-serif; letter-spacing: .4px; }
+.lesson-body { padding-top: 10px; }
+.lesson-section { display: grid; grid-template-columns: 35px 1fr; gap: 13px; padding: 17px 0 13px; border-bottom: 1px solid #f0f1eb; }
+.lesson-section-number { width: 29px; height: 29px; display: grid; place-items: center; border-radius: 9px; background: #edf3e7; color: #5a805d; font: 700 10px Manrope, sans-serif; }
+.lesson-section-copy h2 { margin: 0 0 4px; color: #344c3e; font-size: 15px; }
+.lesson-section-copy p { margin: 0; color: #68766d; font-size: 12px; line-height: 1.9; }
+.lesson-example, .lesson-mission { margin-top: 18px; padding: 16px 19px; border-radius: 12px; }
+.lesson-example { background: #f6f0df; }.lesson-mission { border: 1px solid #dfe9d7; background: #f0f5eb; }
+.lesson-callout-label { color: #6b795e; font-size: 10px; font-weight: 700; }
+.lesson-example p, .lesson-mission p { margin: 5px 0 0; color: #59675c; font-size: 11px; line-height: 1.85; }
+.lesson-tool-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 17px; padding: 11px 15px; border-radius: 8px; background: #e8f0df; color: #416447; font-size: 11px; font-weight: 700; }.lesson-tool-link:hover { background: #dcebcf; }
+.lesson-navigation { max-width: 850px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 12px; margin: 17px auto 0; }
+.lesson-nav-link { min-height: 67px; display: flex; flex-direction: column; justify-content: center; gap: 5px; padding: 10px 15px; border: 1px solid #e4e9df; border-radius: 12px; background: #fffefa; }
+.lesson-nav-link:hover { border-color: #b8cdaa; background: #f9fbf6; }.lesson-nav-previous { text-align: left; }.lesson-nav-next { text-align: right; }
+.lesson-nav-label { color: #77867a; font-size: 9px; }.lesson-nav-link strong { color: #405b47; font-size: 11px; }
+.lesson-nav-all { align-self: center; color: #577558; font-size: 10px; font-weight: 700; }.lesson-nav-all:hover { text-decoration: underline; }
+.lesson-disclaimer { max-width: 850px; margin: 17px auto 0; }.lesson-disclaimer p, .calculator-disclaimer p { margin: 0; }
+.lesson-not-found { text-align: center; }.lesson-not-found .lesson-icon { position: static; margin: 0 auto 15px; }.lesson-not-found h1 { font-size: 26px; }.lesson-not-found p { color: var(--muted); font-size: 12px; }
+
+.calculator-page-hero { position: relative; overflow: hidden; margin-bottom: 26px; padding: 34px 39px; border: 1px solid #e5e9dc; border-radius: 19px; background: radial-gradient(circle at 91% 19%, #e6efda 0 64px, transparent 65px), radial-gradient(circle at 96% 78%, #f6e9d9 0 46px, transparent 47px), #fbfcf7; }
+.calculator-page-hero h1 { margin: 12px 0 8px; color: #304a3c; font-size: clamp(30px, 4.5vw, 43px); line-height: 1.4; letter-spacing: -.5px; }
+.calculator-page-hero p { max-width: 630px; margin: 0 0 12px; color: #67766c; font-size: 12px; line-height: 1.8; }
+.calculator-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.calculator-card { scroll-margin-top: 20px; padding: 22px; border: 1px solid #e5e9df; border-radius: 15px; background: #fffefa; box-shadow: 0 8px 25px #34453509; }
+.calculator-card-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; }
+.calculator-icon { width: 44px; height: 44px; display: grid; flex: 0 0 auto; place-items: center; border-radius: 13px; font-size: 22px; }
+.calculator-mint { background: #e4f0e5; }.calculator-peach { background: #f8e8de; }.calculator-lavender { background: #eee9f5; }.calculator-blue { background: #e3eef0; }
+.calculator-kind { display: block; margin-bottom: 2px; color: #7b897e; font-size: 9px; font-weight: 600; }
+.calculator-card-heading h2 { margin: 0; color: #344b3d; font-size: 15px; }
+.calculator-card label { display: block; margin: 12px 0 5px; color: #4e5e52; font-size: 10px; font-weight: 700; }
+.calculator-card label span { color: #899188; font-weight: 400; }
+.calculator-card input { width: 100%; height: 41px; padding: 0 11px; border: 1px solid #e1e7dd; border-radius: 8px; background: #fff; color: #26392f; font: 500 12px "Noto Sans Thai", "Leelawadee UI", Tahoma, sans-serif; }
+.calculator-card input:focus { border-color: #88ad7d; outline: 3px solid #88ad7d35; }
+.calculator-card input:invalid { border-color: #e5a99c; }
+.budget-split-grid, .interest-split-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+.interest-split-grid { grid-template-columns: repeat(2, 1fr); }
+.budget-results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 17px; }
+.budget-results div { display: flex; flex-direction: column; gap: 5px; padding: 10px 8px; border-radius: 9px; background: #f2f5ed; }
+.budget-results div:nth-child(2) { background: #edf4e6; }.budget-results div:nth-child(3) { background: #f7f0e5; }
+.budget-results span { color: #778176; font-size: 9px; }.budget-results strong { color: #425d48; font-size: 10px; }
+.calculator-result { display: flex; flex-direction: column; align-items: center; gap: 5px; margin-top: 17px; padding: 14px 12px; border-radius: 10px; background: #f0f5eb; text-align: center; }
+.calculator-result > span { color: #647366; font-size: 10px; }.calculator-result > strong { color: #416448; font-size: 22px; line-height: 1.45; }.calculator-result > small { color: #6f7d71; font-size: 9px; line-height: 1.7; }
+.calculator-result-error { background: #fbefea; }.calculator-result-error > strong { color: #9a5648; }.calculator-result-error > small { color: #875d54; }
+.calculator-note { min-height: 34px; margin: 10px 0 0; color: #7c867d; font-size: 9px; line-height: 1.8; }
+.calculator-note-error { color: #9a5648; font-weight: 600; }
+.calculator-disclaimer { margin-top: 18px; }
 
 @media (max-width: 800px) {
   .page-shell, .site-header, .site-footer { width: min(100% - 40px, 600px); }
@@ -205,6 +264,7 @@ h1, h2, h3, p { margin-top: 0; }
   .journey-card { padding-inline: 15px; }.journey-grid { gap: 10px; }.journey-heading h2 { font-size: 23px; }
   .planner-section { gap: 32px; padding-inline: 0; }.planner-copy h2 { font-size: 26px; }
   .topic-grid { grid-template-columns: repeat(2, 1fr); }.topics-section { padding-bottom: 65px; }
+  .lesson-article { padding: 30px 27px; }.calculator-grid { gap: 12px; }.calculator-card { padding: 17px; }
   .quiz-layout { grid-template-columns: .8fr 1fr; gap: 35px; }.quiz-card { padding: 22px; }
 }
 @media (max-width: 560px) {
@@ -220,6 +280,8 @@ h1, h2, h3, p { margin-top: 0; }
   .section-heading { align-items: start; flex-direction: column; gap: 14px; }.section-heading h2 { max-width: 100%; font-size: 21px; line-height: 1.5; }.section-subtitle { font-size: 11px; }.section-note { display: none; }.lesson-progress { width: 100%; }
   .topic-grid { grid-template-columns: 1fr; gap: 11px; }.topic-card { min-height: unset; padding: 17px 16px; }.topic-card h3 { font-size: 15px; }.topic-number { font-size: 9px; }.topic-card > p { min-height: unset; font-size: 11px; }.lesson-detail { font-size: 11px; }
   .planner-section { grid-template-columns: 1fr; gap: 17px; padding: 0 0 58px; }.planner-copy h2 { font-size: 26px; }.planner-decoration { top: 4px; right: 14px; }.planner-card { padding: 19px 16px; }
+  .lesson-page, .calculator-page { padding-top: 18px; padding-bottom: 44px; }.lesson-article { padding: 20px 17px; border-radius: 15px; }.lesson-hero { padding: 0 0 18px; }.lesson-hero .lesson-icon { position: static; width: 61px; height: 61px; margin-bottom: 12px; border-radius: 18px; font-size: 30px; }.lesson-hero h1 { font-size: 25px; }.lesson-intro { font-size: 12px; }.lesson-section { grid-template-columns: 28px 1fr; gap: 8px; padding-block: 14px 11px; }.lesson-section-number { width: 25px; height: 25px; font-size: 9px; }.lesson-section-copy h2 { font-size: 13px; }.lesson-section-copy p { font-size: 11px; }.lesson-navigation { grid-template-columns: 1fr 1fr; gap: 7px; }.lesson-nav-link { padding-inline: 9px; }.lesson-nav-link strong { font-size: 9px; }.lesson-nav-all { grid-column: 1 / -1; grid-row: 2; justify-self: center; padding-block: 6px; }
+  .calculator-page-hero { margin-bottom: 16px; padding: 24px 19px; border-radius: 15px; }.calculator-page-hero h1 { font-size: 29px; }.calculator-page-hero p { font-size: 11px; }.calculator-grid { grid-template-columns: 1fr; gap: 11px; }.calculator-card { padding: 18px; }.budget-split-grid { gap: 8px; }.budget-results strong { font-size: 9px; }
   .quiz-layout { grid-template-columns: 1fr; gap: 28px; padding-block: 48px; }.quiz-intro { padding-left: 0; }.quiz-intro h2 { font-size: 36px; }.quiz-intro > p { max-width: 100%; font-size: 12px; }.quiz-doodle { right: 12px; bottom: -25px; font-size: 44px; }.quiz-card { min-height: 350px; padding: 21px 18px; }
   .question-text { font-size: 15px; }.answer-option { font-size: 10px; }
   .tip-section { flex-wrap: wrap; gap: 10px 12px; min-height: 120px; padding: 17px 14px; }.tip-icon { width: 41px; height: 41px; flex-basis: 41px; font-size: 20px; }.tip-copy { width: calc(100% - 55px); flex: 1; }.tip-section p { font-size: 10px; line-height: 1.8; }.tip-copy .eyebrow { flex-wrap: wrap; }.tip-button { margin-left: auto; }
